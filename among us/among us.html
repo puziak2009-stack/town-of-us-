@@ -1,0 +1,673 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Among Us - Town of Us</title>
+
+    <style>
+        body {
+            background-image: url("kosmos.png"); /* ← nazwa pliku tła */
+            background-size: 100% 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+        }
+
+        .main-title {
+            font-size: 50px;
+            font-weight: bold;
+            margin-top: 20px;
+            text-shadow: 0 0 10px black;
+        }
+
+        .crewmate-title {
+            color: #4db8ff;
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        .neutral-title {
+            color: #000000; /* czarny */
+            font-size: 40px;
+            font-weight: bold;
+            text-shadow: 0 0 10px white;
+        }
+
+        .impostor-title {
+            color: #ff4d4d;
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        .category-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .category {
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .category:hover {
+            transform: scale(1.1);
+        }
+
+        .category img {
+            width: 200px;
+            height: 200px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .roles-section {
+            margin-top: 40px;
+            display: none;
+            margin-bottom: 60px;
+        }
+
+        .role {
+            background: rgba(0,0,0,0.6);
+            padding: 15px;
+            margin: 10px auto;
+            width: 80%;
+            max-width: 900px;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .role-name {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .role-sub {
+            font-size: 16px;
+            color: #cccccc;
+            margin-bottom: 5px;
+        }
+
+        .role-desc {
+            font-size: 16px;
+            white-space: normal;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 class="main-title">Among Us – Town of Us</h1>
+
+    <!-- Główne kategorie (TU WKŁADASZ PNG) -->
+    <div class="category-container">
+        <div class="category" onclick="showRoles('crewmate')">
+            <img src="crewmate.png" alt="Crewmate">
+            <h2 class="crewmate-title">CREWMATE</h2>
+        </div>
+
+        <div class="category" onclick="showRoles('neutral')">
+            <img src="neutral.png" alt="Neutral">
+            <h2 class="neutral-title">NEUTRAL</h2>
+        </div>
+
+        <div class="category" onclick="showRoles('impostor')">
+            <img src="impostor.png" alt="Impostor">
+            <h2 class="impostor-title">IMPOSTOR</h2>
+        </div>
+    </div>
+
+    <!-- CREWMATE -->
+    <div id="crewmate" class="roles-section">
+        <h2 class="crewmate-title">CREWMATE ROLES</h2>
+
+        <div class="role">
+            <div class="role-name">Aurial</div>
+            <div class="role-sub">Crewmate investigative</div>
+            <div class="role-desc">
+                Aurial wyczuwa zakłócenia w aurze. Gdy ktoś w pobliżu użyje dowolnej zdolności, Aurial widzi
+                strzałkę wskazującą miejsce użycia. Jeśli zdolność została użyta w zasięgu aury Auriala,
+                strzałka przyjmuje kolor gracza i może ujawnić jego tożsamość. Jeśli zdolność została użyta
+                dalej, Aurial widzi białą strzałkę.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Cleric</div>
+            <div class="role-sub">Crewmate protective</div>
+            <div class="role-desc">
+                Cleric może oczyszczać negatywne efekty oraz nakładać bariery na graczy, aby chronić ich
+                przed interakcjami.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Deputy</div>
+            <div class="role-sub">Crewmate killing</div>
+            <div class="role-desc">
+                Deputy może oznaczyć gracza zdolnością Camp. Gdy oznaczony gracz zginie, Deputy dostaje
+                czerwony alert. Na kolejnym spotkaniu może spróbować zastrzelić zabójcę oznaczonego gracza.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Engineer</div>
+            <div class="role-sub">Crewmate support</div>
+            <div class="role-desc">
+                Engineer może korzystać z wentów oraz zdalnie naprawiać aktywne sabotaże.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Haunter</div>
+            <div class="role-sub">Crewmate afterlife</div>
+            <div class="role-desc">
+                Haunter to duch członka załogi, który musi ukończyć wszystkie zadania i nie dać się złapać,
+                aby ujawnić Impostorów żywym graczom. Gdy liczba pozostałych zadań spadnie do określonego
+                progu, Impostorzy otrzymują alert i poznają pozycję Hauntera. Haunter musi dotrwać do
+                następnego spotkania, nie dając się kliknąć.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Hunter</div>
+            <div class="role-sub">Crewmate killing</div>
+            <div class="role-desc">
+                Hunter może śledzić graczy i dostaje zielony sygnał, gdy śledzony użyje jakiejkolwiek
+                zdolności (nick tego gracza zrobi się czarny). Hunter ma wtedy możliwość zabicia gracza
+                w dowolnym momencie gry, bez żadnych konsekwencji, jeśli zabije on Crewmate'a (pod warunkiem,
+                że nie jest on aktywowanym Veteranem).
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Imitator</div>
+            <div class="role-sub">Crewmate support</div>
+            <div class="role-desc">
+                Imitator może używać ról martwych graczy. Podczas spotkania wybiera martwego gracza i w
+                następnej rundzie przejmuje jego rolę oraz umiejętności.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Investigator</div>
+            <div class="role-sub">Crewmate investigative</div>
+            <div class="role-desc">
+                Investigator widzi odciski stóp innych graczy w trakcie rundy, co pomaga śledzić ich ruchy
+                i alibi. Uwaga: odciski stóp Swoopera są ukryte.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Jailor</div>
+            <div class="role-sub">Crewmate power</div>
+            <div class="role-desc">
+                Jailor może więzić innych graczy. Podczas spotkania wszyscy widzą, kto jest uwięziony,
+                a Jailor może prywatnie rozmawiać z więźniem i później go wykonać.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Lookout</div>
+            <div class="role-sub">Crewmate investigative</div>
+            <div class="role-desc">
+                Lookout może obserwować graczy podczas rund i podczas spotkania dowiaduje się, które role
+                wchodziły w interakcje z obserwowanymi celami.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Mayor</div>
+            <div class="role-sub">Crewmate power</div>
+            <div class="role-desc">
+                Mayor może ujawnić się podczas spotkania po skutecznym przekonaniu połowy załogi jako
+                Politician. Po ujawnieniu zyskuje 3 głosy, a jego rola jest widoczna dla wszystkich
+                w trakcie rundy.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Medic</div>
+            <div class="role-sub">Crewmate protective</div>
+            <div class="role-desc">
+                Medic może osłonić wybranego gracza tarczą chroniącą go przed zabiciem. Medic widzi zieloną
+                poświatę na ekranie, jeśli ktoś spróbuje zabić jego podopiecznego. Jeśli Medic zgłosi martwe
+                ciało odpowiednio szybko, może otrzymać raport zawierający wskazówki na temat tożsamości
+                zabójcy. Tarcza znika dopiero po śmierci Medica.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Mystic</div>
+            <div class="role-sub">Crewmate investigative</div>
+            <div class="role-desc">
+                Mystic otrzymuje sygnał, gdy ktoś zginie: niebieski błysk oraz strzałkę wskazującą kierunek
+                śmierci.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Oracle</div>
+            <div class="role-sub">Crewmate protective</div>
+            <div class="role-desc">
+                Oracle może zmuszać graczy do wyznania informacji i później korzystać z ich wyznania, aby
+                wskazać możliwych złych. Może też błogosławić graczy podczas spotkań, chroniąc ich przed
+                zgadywaniem i wyrzuceniem.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Plumber</div>
+            <div class="role-sub">Crewmate support</div>
+            <div class="role-desc">
+                Plumber może blokować wenty barierami i przepłukiwać system wentów, wypychając z nich
+                graczy. Po przepłukaniu przez chwilę widzi strzałkę do wyrzuconego gracza.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Politician</div>
+            <div class="role-sub">Crewmate power</div>
+            <div class="role-desc">
+                Politician musi skutecznie prowadzić kampanię pośród przynajmniej połowy Crewmate'ów,
+                aby ujawnić się jako Mayor.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Prosecutor</div>
+            <div class="role-sub">Crewmate power</div>
+            <div class="role-desc">
+                Prosecutor może wyrzucić wybranego gracza podczas spotkania, zagłuszając wszystkie inne
+                głosy. Może też widzieć, kto na kogo głosował, nawet przy anonimowych głosach.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Seer</div>
+            <div class="role-sub">Crewmate investigative</div>
+            <div class="role-desc">
+                Seer potrafi porównywać graczy i wykrywać, czy dwóch graczy należy do jednego sojuszu,
+                używając zdolności Intuit, Gaze. Jeżeli odpowiednia opcja jest wyłączona, Seer ma zdolność
+                Reveal, po użyciu której nick sprawdzanego gracza zmienia kolor na zielony lub czerwony.
+                Znaczenie tych kolorów zależy od ustawień, z tym że nicki impostorów zawsze są czerwone.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Sheriff</div>
+            <div class="role-sub">Crewmate killing</div>
+            <div class="role-desc">
+                Sheriff może strzelać do podejrzanych graczy. W zależności od ustawień błędny strzał może
+                zabić Sheriffa albo odebrać mu możliwość dalszego strzelania.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Snitch</div>
+            <div class="role-sub">Crewmate investigative</div>
+            <div class="role-desc">
+                Snitch musi ukończyć zadania, aby ujawnić Impostorów. Po ukończeniu wszystkich zadań
+                otrzymuje strzałki wskazujące na Impostorów. Nicki Impostorów pojawiają się również na jego
+                ekranie na czerwono. Jednak gdy pozostanie mu pewna liczba zadań, to Impostorzy otrzymują
+                strzałkę wskazującą na Snitcha.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Spy</div>
+            <div class="role-sub">Crewmate investigative</div>
+            <div class="role-desc">
+                Spy zbiera dodatkowe informacje przez Admin. Widzi pozycje żywych graczy na mapie po
+                kolorach i może dostać przenośny Admin z ładowaniem poprzez wykonywanie tasków.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Swapper</div>
+            <div class="role-sub">Crewmate power</div>
+            <div class="role-desc">
+                Swapper może zamienić głosy dwóch graczy podczas spotkania, co na końcu spotkania zmienia
+                ich wizualną pozycję i wynik ewentualnego wyrzucenia.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Transporter</div>
+            <div class="role-sub">Crewmate support</div>
+            <div class="role-desc">
+                Transporter może zamieniać miejscami dwóch graczy, żywych lub martwych.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Trapper</div>
+            <div class="role-sub">Crewmate investigative</div>
+            <div class="role-desc">
+                Trapper rozstawia pułapki na mapie i zbiera informacje o rolach graczy, którzy w nie wejdą.
+                Wyniki pojawiają się na następnym spotkaniu w losowej kolejności.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Vigilante</div>
+            <div class="role-sub">Crewmate killing</div>
+            <div class="role-desc">
+                Vigilante może podczas spotkań zgadywać role złych frakcji. Poprawne trafienie zabija cel,
+                a błędne może zabić Vigilante, jeśli nie ma już bezpiecznych strzałów.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Warden</div>
+            <div class="role-sub">Crewmate protective</div>
+            <div class="role-desc">
+                Warden może fortyfikować graczy, chroniąc ich przed wszelkimi interakcjami. Jeśli ktoś
+                spróbuje wejść w interakcję z ufortyfikowanym graczem, zarówno Warden, jak i cel otrzymają
+                alert.
+            </div>
+        </div>
+    </div>
+
+    <!-- NEUTRAL -->
+    <div id="neutral" class="roles-section">
+        <h2 class="neutral-title">NEUTRAL ROLES</h2>
+
+        <div class="role">
+            <div class="role-name">Amnesiac</div>
+            <div class="role-sub">Neutral</div>
+            <div class="role-desc">
+                Amnesiac nie ma warunku zwycięstwa. Nie ma żadnych zadań i jest praktycznie bez roli.
+                Jednak może sobie przypomnieć rolę, odnajdując martwego gracza. Gdy to zrobi, przejmuje
+                nowy warunek zwycięstwa i dąży do wygranej. Dostaje strzałki wskazujące martwe ciała.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Arsonist</div>
+            <div class="role-sub">Neutral killing</div>
+            <div class="role-desc">
+                Arsonist wygrywa jako ostatni zabójca. Ma dwie zdolności:
+                polewanie innych graczy benzyną oraz zapalanie polanych graczy w pobliżu
+                (Legacy mode: zapala wszystkich polanych graczy podchodząc do dowolnego polanego).
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Doomsayer</div>
+            <div class="role-sub">Neutral evil</div>
+            <div class="role-desc">
+                Doomsayer wygrywa przez poprawne zgadywanie ról graczy i może obserwować cele, by dostać
+                zawężoną listę podejrzeń.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Executioner</div>
+            <div class="role-sub">Neutral evil</div>
+            <div class="role-desc">
+                Executioner wygrywa, gdy jego cel zostanie wyrzucony na spotkaniu. Jeżeli ustawiono
+                odpowiednią opcję: po wygranej Executioner może zabić jedną z osób, które zagłosowały
+                na jego cel.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Glitch</div>
+            <div class="role-sub">Neutral killing</div>
+            <div class="role-desc">
+                Glitch wygrywa jako ostatni zabójca. Może naśladować wygląd innych oraz hackować graczy,
+                co uniemożliwia zhakowanemu graczowi jakąkolwiek akcję poza chodzeniem po mapie.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Jester</div>
+            <div class="role-sub">Neutral evil</div>
+            <div class="role-desc">
+                Jester wygrywa, jeśli zostanie wyrzucony na spotkaniu. Jeżeli ustawiono odpowiednią opcję:
+                po wygranej Jester może zabić jedną z osób, które na niego zagłosowały.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Juggernaut</div>
+            <div class="role-sub">Neutral killing</div>
+            <div class="role-desc">
+                Juggernaut wygrywa jako ostatni zabójca i z każdym zabójstwem skraca sobie cooldown
+                zabijania.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Mercenary</div>
+            <div class="role-sub">Neutral benign</div>
+            <div class="role-desc">
+                Mercenary zbiera złoto przez pilnowanie graczy i przekupuje innych, by wygrać razem z nimi.
+                Jeśli ktoś nawiąże interakcję z pilnowanym graczem, Mercenary dostaje złoto. Jeśli
+                przekupiony gracz wygra, Mercenary także wygrywa. Przekupiony gracz dowiaduje się, że
+                został przekupiony.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Pestilence</div>
+            <div class="role-sub">Neutral killing</div>
+            <div class="role-desc">
+                Pestilence wygrywa jako ostatni zabójca. Pestilence to nieśmiertelna siła, która zyskuje
+                zdolność zabijania i można ją zabić tylko przez głosowanie. Nawet śmierć Loversa nie zabije
+                Pestilence.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Plaguebearer</div>
+            <div class="role-sub">Neutral killing</div>
+            <div class="role-desc">
+                Plaguebearer wygrywa jako ostatni zabójca. Musi zarazić wszystkich żywych graczy, aby
+                przemienić się w Pestilence.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Soul Collector</div>
+            <div class="role-sub">Neutral killing</div>
+            <div class="role-desc">
+                Soul Collector wygrywa jako ostatni zabójca. Zabija graczy bez zostawiania ciał, zamiast
+                tego pozostaje dusza której nie można zreportować.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Survivor</div>
+            <div class="role-sub">Neutral benign</div>
+            <div class="role-desc">
+                Survivor wygrywa, jeśli dożyje końca gry, i może tymczasowo chronić się przed zabiciem.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Vampire</div>
+            <div class="role-sub">Neutral killing</div>
+            <div class="role-desc">
+                Vampire wygrywa jako ostatni zabójca lub ostatnia drużyna. Może gryźć graczy, by ich
+                konwertować albo zabijać.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Werewolf</div>
+            <div class="role-sub">Neutral killing</div>
+            <div class="role-desc">
+                Werewolf wygrywa jako ostatni zabójca. Może wejść w Rampage i wykonywać wiele zabójstw
+                w krótkim czasie.
+            </div>
+        </div>
+    </div>
+
+    <!-- IMPOSTOR -->
+    <div id="impostor" class="roles-section">
+        <h2 class="impostor-title">IMPOSTOR ROLES</h2>
+
+        <div class="role">
+            <div class="role-name">Blackmailer</div>
+            <div class="role-sub">Impostor support</div>
+            <div class="role-desc">
+                Blackmailer może uciszyć gracza na następne spotkanie, blokując mu możliwość pisania
+                na czacie.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Bomber</div>
+            <div class="role-sub">Impostor killing</div>
+            <div class="role-desc">
+                Bomber może podkładać bomby, które eksplodują po chwili i zabijają wszystkich graczy
+                w promieniu wybuchu.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Eclipsal</div>
+            <div class="role-sub">Impostor concealing</div>
+            <div class="role-desc">
+                Eclipsal może oślepiać graczy w pobliżu, ograniczając ich widzenie do mapy i blokując
+                zgłaszanie ciał. Po chwili widzenie wraca do normy.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Escapist</div>
+            <div class="role-sub">Impostor concealing</div>
+            <div class="role-desc">
+                Escapist może oznaczyć miejsce na mapie, a następnie wrócić do niego z dowolnego miejsca.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Grenadier</div>
+            <div class="role-sub">Impostor concealing</div>
+            <div class="role-desc">
+                Grenadier może rzucić granatem, który oślepia graczy w zasięgu i zamienia ich widzenie
+                w szarość na określony czas.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Hypnotist</div>
+            <div class="role-sub">Impostor support</div>
+            <div class="role-desc">
+                Hypnotist może hipnotyzować graczy, a podczas spotkania aktywować Masową histerię, by
+                wywołać różne efekty wizualne w następnej rundzie.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Janitor</div>
+            <div class="role-sub">Impostor support</div>
+            <div class="role-desc">
+                Janitor może czyścić martwe ciała, usuwając dowody zbrodni i czyniąc ciało niemożliwym
+                do zgłoszenia.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Miner</div>
+            <div class="role-sub">Impostor support</div>
+            <div class="role-desc">
+                Miner może tworzyć nowe wentylacje. Te wentylacje łączą się tylko ze sobą, tworząc nową
+                ścieżkę.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Morphling</div>
+            <div class="role-sub">Impostor concealing</div>
+            <div class="role-desc">
+                Morphling może pobrać próbkę innego gracza, a potem zamienić się w niego na pewien czas,
+                aby się ukryć.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Scavenger</div>
+            <div class="role-sub">Impostor killing</div>
+            <div class="role-desc">
+                Scavenger musi zabijać swoje cele. Jeśli trafi poprawnie, dostaje krótszy cooldown; jeśli
+                nie, cooldown znacząco rośnie.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Swooper</div>
+            <div class="role-sub">Impostor concealing</div>
+            <div class="role-desc">
+                Swooper może chwilowo stać się niewidzialny.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Traitor</div>
+            <div class="role-sub">Impostor power</div>
+            <div class="role-desc">
+                Jeśli wszyscy Impostorzy zginą, po meetingu jeden Crewmate może stać się Traitorem, zależnie
+                od ustawionych warunków. Traitor stara się wygrać grę dla poległych Impostorów i wyeliminować
+                całą załogę. Tylko Crewmate może zostać Traitorem, z wyjątkiem Mayora. Podobnie jak Imitator
+                i Ambassador, Traitor może zmieniać role, wybierając inną rolę Impostora z menu. Wtedy nadal
+                można go wskazać jako Traitor podczas zgadywania ról.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Undertaker</div>
+            <div class="role-sub">Impostor support</div>
+            <div class="role-desc">
+                Undertaker może przeciągać martwe ciała po mapie i upuszczać je gdzie indziej, aby utrudnić
+                ich zgłoszenie.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Venerer</div>
+            <div class="role-sub">Impostor concealing</div>
+            <div class="role-desc">
+                Venerer odblokowuje trzy kolejne umiejętności wraz z kolejnymi zabójstwami, a każda z nich
+                działa jako osobny efekt. Po swoim pierwszym zabójstwie Venerer może się zakamuflować.
+                Po drugim zabójstwie może szybciej biegać. Po trzecim zabójstwie, po aktywowaniu zdolności,
+                wszyscy gracze wokół Venerera są spowolnieni – im bliżej Venerera, tym większe spowolnienie.
+                Wszystkie zdolności są aktywowane jednym przyciskiem i mają tę samą długość trwania.
+            </div>
+        </div>
+
+        <div class="role">
+            <div class="role-name">Warlock</div>
+            <div class="role-sub">Impostor killing</div>
+            <div class="role-desc">
+                Warlock może naładować ataki i po pełnym naładowaniu wykonywać wielokrotne zabójstwa przez
+                określony czas. W czasie rozgrywki Warlockowi ładuje się mana. Manę mierzy się w procentach.
+                W pełni naładowana mana (100%) pozwala na zabijanie bez cooldownu przez określony czas.
+                W przypadku gdy mana nie jest naładowana do pełna, czas na nieograniczone zabijanie jest
+                proporcjonalnie mniejszy.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showRoles(type) {
+            document.getElementById("crewmate").style.display = "none";
+            document.getElementById("neutral").style.display = "none";
+            document.getElementById("impostor").style.display = "none";
+
+            document.getElementById(type).style.display = "block";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>
